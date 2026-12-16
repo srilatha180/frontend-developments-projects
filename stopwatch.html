@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-in">
+    <head>
+        <title>Stop watch</title>
+        <style>
+            .main{
+                text-align: center;
+                margin-top: 25px;
+                font-size: 45px;
+                color: rgb(236, 8, 152);
+            }
+            .but{
+                text-align:center;
+                margin-top: 5px;
+            }
+            .myBtn{
+                gap: 5px;
+                border-radius: 50%;
+                width:50px;
+                height:30px;
+                background-color: rgb(245, 127, 210);
+                color:white;
+            }
+
+        </style>
+
+    </head>
+    <body>
+        <div class="main" id="timer">00:00:00</div>
+        <div class="but">
+            <button type="button" id="start" class="myBtn">Start</button>
+            <button type="button" id="stop" class="myBtn">Stop</button>
+            <button type="button" id="reset" class="myBtn">Reset</button>
+
+        </div>
+
+        <script>
+            const timerEl = document.getElementById("timer");
+           const startButtonEl = document.getElementById("start");
+          const stopButtonEl = document.getElementById("stop");
+           const resetButtonEl = document.getElementById("reset");
+
+         let startTime = 0;
+         let elapsedTime = 0;
+           let timerInterval;
+
+          function startTimer() {
+         startTime = Date.now() - elapsedTime;
+
+         timerInterval = setInterval(() => {
+           elapsedTime = Date.now() - startTime;
+             timerEl.textContent = formatTime(elapsedTime);
+           }, 10);
+
+         startButtonEl.disabled = true;
+         stopButtonEl.disabled = false;
+}
+
+function formatTime(elapsedTime) {
+  const milliseconds = Math.floor((elapsedTime % 1000) / 10);
+  const seconds = Math.floor((elapsedTime % (1000 * 60)) / 1000);
+  const minutes = Math.floor((elapsedTime % (1000 * 60 * 60)) / (1000 * 60));
+  const hours = Math.floor(elapsedTime / (1000 * 60 * 60));
+  return (
+    (hours ? (hours > 9 ? hours : "0" + hours) : "00") +
+    ":" +
+    (minutes ? (minutes > 9 ? minutes : "0" + minutes) : "00") +
+    ":" +
+    (seconds ? (seconds > 9 ? seconds : "0" + seconds) : "00") +
+    "." +
+    (milliseconds > 9 ? milliseconds : "0" + milliseconds)
+  );
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  startButtonEl.disabled = false;
+  stopButtonEl.disabled = true;
+}
+function resetTimer() {
+  clearInterval(timerInterval);
+
+  elapsedTime = 0;
+  timerEl.textContent = "00:00:00";
+
+  startButtonEl.disabled = false;
+  stopButtonEl.disabled = true;
+}
+
+startButtonEl.addEventListener("click", startTimer);
+stopButtonEl.addEventListener("click", stopTimer);
+resetButtonEl.addEventListener("click", resetTimer);
+
+
+        </script>
+    </body>
+</html>
