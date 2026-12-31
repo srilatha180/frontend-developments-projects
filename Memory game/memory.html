@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-in">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Memory Match Game</title>
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="memory.css">
+</head>
+<body>
+    <section class="first">
+        <div class="first1">
+            <h2 class="text-center text-warning fs-4 mb-2 pt-2">Memory Match</h2>
+
+            <div id="myBtn" class="d-flex justify-content-between mx-5 my-4 px-4 py-2">
+                <span>Moves : <span id="moves">0</span></span>
+                <span>Pairs : <span id="pairs">0</span>/8</span>
+            </div>
+
+            <div class="grid">
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+                <div class="num">?</div>
+            </div>
+
+            <h3 id="message" class="text-center text-warning mt-3"></h3>
+
+            <div class="text-center py-3">
+                <button type="button" id="restart">Restart</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="memory.js"></script>
+</body>
+</html>

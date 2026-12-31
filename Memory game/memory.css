@@ -1,0 +1,48 @@
+.first1{
+    margin: 45px auto;
+    max-width: 600px;
+    min-height: 600px;
+    background: linear-gradient(purple, #0000ff);
+}
+#myBtn{
+    border-radius: 25px;
+    background-color: rgb(246, 240, 173);
+    font-weight: bold;
+}
+.grid{
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    justify-content: center;
+    gap: 8px;
+}
+.num{
+    height: 70px;
+    line-height: 70px;
+    text-align: center;
+    color: black;
+    font-size: 30px;
+    background-color: rgb(169, 233, 33);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.num.wrong{
+    background-color: red;
+    color: white;
+}
+.big{
+    display: block;
+    font-size: 40px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+#restart{
+    color: black;
+    background-color: yellow;
+    border-radius: 25px;
+    padding: 6px 24px;
+}
+.num.matched{
+    background-color: green;
+    color: white;
+    cursor: default;
+}
